@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generador de Título Funerario - Funeraria Vida Eterna</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Cormorant+Garamond:wght@300;400;600&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            background: #f0f0f0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 350px 1fr;
+            gap: 30px;
+        }
+
+        /* Panel de edición */
+        .editor-panel {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            height: fit-content;
+            position: sticky;
+            top: 20px;
+        }
+
+        .editor-title {
+            font-family: 'Cinzel', serif;
+            font-size: 20px;
+            color: #8b7355;
+            margin-bottom: 20px;
+            text-align: center;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #c9a961;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 12px;
+            color: #6a5a4a;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 600;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #e8d4a8;
+            border-radius: 5px;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #c9a961;
+            box-shadow: 0 0 0 3px rgba(201, 169, 97, 0.1);
+        }
+
+        .form-select {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #e8d4a8;
+            border-radius: 5px;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 14px;
+            background: white;
+            cursor: pointer;
+        }
+
+        .btn-print {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #c9a961 0%, #d4b76e 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-family: 'Cinzel', serif;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: all 0.3s;
+            box-shadow: 0 4px 12px rgba(201, 169, 97, 0.3);
+        }
+
+        .btn-print:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(201, 169, 97, 0.4);
+        }
+
+        .btn-clear {
+            width: 100%;
+            padding: 12px;
+            background: white;
+            color: #8b7355;
+            border: 2px solid #e8d4a8;
+            border-radius: 8px;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 14px;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: all 0.3s;
+        }
+
+        .btn-clear:hover {
+            border-color: #c9a961;
+            background: #fafaf8;
+        }
+
+        /* Título funerario */
+        .titulo {
+            width: 8.5in;
+            height: 11in;
+            margin: 0 auto;
+            background: white;
+            position: relative;
+            padding: 0.45in 0.55in;
+            box-shadow: 0 15px 60px rgba(0, 0, 0, 0.12);
+        }
+
+        .marco-exterior {
+            position: absolute;
+            top: 0.35in;
+            left: 0.35in;
+            right: 0.35in;
+            bottom: 0.35in;
+            border: 2.5px double #c9a961;
+            pointer-events: none;
+        }
+
+        .marco-interior {
+            position: absolute;
+            top: 0.5in;
+            left: 0.5in;
+            right: 0.5in;
+            bottom: 0.5in;
+            border: 1px solid #e8d4a8;
+            pointer-events: none;
+        }
+
+        .esquina {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            border: 1.5px solid #c9a961;
+        }
+
+        .esquina.tl {
+            top: 0.42in;
+            left: 0.42in;
+            border-right: none;
+            border-bottom: none;
+        }
+
+        .esquina.tr {
+            top: 0.42in;
+            right: 0.42in;
+            border-left: none;
+            border-bottom: none;
+        }
+
+        .esquina.bl {
+            bottom: 0.42in;
+            left: 0.42in;
+            border-right: none;
+            border-top: none;
+        }
+
+        .esquina.br {
+            bottom: 0.42in;
+            right: 0.42in;
+            border-left: none;
+            border-top: none;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 15px;
+            padding-bottom: 12px;
+            border-bottom: 1.5px solid #c9a961;
+            position: relative;
+        }
+
+        .header::after {
+            content: '❖';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: white;
+            padding: 0 10px;
+            color: #c9a961;
+            font-size: 14px;
+        }
+
+        .logo {
+            width: 110px;
+            height: auto;
+            margin: 0 auto 10px;
+            display: block;
+        }
+
+        .titulo-principal {
+            font-family: 'Cinzel', serif;
+            font-size: 30px;
+            font-weight: 600;
+            color: #8b7355;
+            margin-bottom: 6px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .subtitulo {
+            font-size: 13px;
+            color: #a89a8a;
+            font-weight: 300;
+            font-style: italic;
+            letter-spacing: 0.8px;
+        }
+
+        .seccion-central {
+            text-align: center;
+            margin: 12px 0;
+            padding: 12px;
+            background: linear-gradient(135deg, rgba(201, 169, 97, 0.03) 0%, rgba(232, 212, 168, 0.03) 100%);
+            border-left: 2px solid #c9a961;
+            border-right: 2px solid #c9a961;
+        }
+
+        .frase-ornamental {
+            font-size: 13px;
+            color: #6a5a4a;
+            line-height: 1.4;
+            font-style: italic;
+        }
+
+        .datos-titular {
+            max-width: 600px;
+            margin: 0 auto 15px;
+        }
+
+        .campo {
+            margin: 10px 0;
+            text-align: center;
+        }
+
+        .etiqueta {
+            font-size: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            color: #a89a8a;
+            margin-bottom: 3px;
+            display: block;
+        }
+
+        .linea-valor {
+            border-bottom: 1.5px dotted #c9a961;
+            padding: 4px 0;
+            min-height: 22px;
+            font-size: 13px;
+            color: #2c2c2c;
+        }
+
+        .paquetes-seccion {
+            margin: 15px 0;
+        }
+
+        .paquetes-titulo {
+            text-align: center;
+            font-family: 'Cinzel', serif;
+            font-size: 16px;
+            color: #8b7355;
+            margin-bottom: 12px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .paquetes-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .paquete-card {
+            background: white;
+            border: 1.5px solid #e8d4a8;
+            padding: 12px 8px;
+            text-align: center;
+            position: relative;
+        }
+
+        .paquete-card.premium {
+            border-color: #c9a961;
+            background: linear-gradient(135deg, #fafaf8 0%, #ffffff 100%);
+        }
+
+        .paquete-card::before {
+            content: '◆';
+            position: absolute;
+            top: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: white;
+            padding: 0 6px;
+            color: #c9a961;
+            font-size: 12px;
+        }
+
+        .paquete-nombre {
+            font-family: 'Cinzel', serif;
+            font-size: 11px;
+            font-weight: 600;
+            color: #8b7355;
+            margin-bottom: 3px;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+        }
+
+        .paquete-subtitulo {
+            font-size: 8px;
+            color: #a89a8a;
+            font-style: italic;
+            margin-bottom: 6px;
+        }
+
+        .paquete-items {
+            font-size: 7.5px;
+            color: #6a5a4a;
+            line-height: 1.4;
+        }
+
+        .badge-cremacion {
+            background: linear-gradient(135deg, #c9a961 0%, #d4b76e 100%);
+            color: white;
+            font-size: 7.5px;
+            padding: 3px 8px;
+            border-radius: 10px;
+            margin-top: 6px;
+            display: inline-block;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+        }
+
+        .mensaje-final {
+            text-align: center;
+            font-size: 10px;
+            color: #6a5a4a;
+            line-height: 1.4;
+            margin: 12px auto;
+            max-width: 450px;
+            padding: 10px;
+            border-top: 1px solid #e8d4a8;
+            border-bottom: 1px solid #e8d4a8;
+            position: relative;
+        }
+
+        .mensaje-final::before,
+        .mensaje-final::after {
+            content: '❖';
+            color: #c9a961;
+            font-size: 12px;
+        }
+
+        .mensaje-final::before {
+            margin-right: 10px;
+        }
+
+        .mensaje-final::after {
+            margin-left: 10px;
+        }
+
+        .validacion {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 15px;
+        }
+
+        .firma-area {
+            text-align: center;
+        }
+
+        .linea-firma {
+            border-top: 1.5px solid #8b7355;
+            margin-top: 35px;
+            padding-top: 6px;
+            font-size: 8px;
+            color: #a89a8a;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+        }
+
+        .sello-area {
+            border: 1.5px double #c9a961;
+            padding: 12px;
+            text-align: center;
+            min-height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, rgba(201, 169, 97, 0.02) 0%, rgba(232, 212, 168, 0.02) 100%);
+        }
+
+        .sello-texto {
+            font-size: 8px;
+            color: #a89a8a;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 15px;
+            padding-top: 12px;
+            border-top: 1.5px solid #c9a961;
+            position: relative;
+        }
+
+        .footer::before {
+            content: '❖';
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: white;
+            padding: 0 10px;
+            color: #c9a961;
+            font-size: 14px;
+        }
+
+        .footer-marca {
+            font-family: 'Cinzel', serif;
+            font-size: 13px;
+            color: #8b7355;
+            font-weight: 600;
+            margin-bottom: 3px;
+            letter-spacing: 1px;
+        }
+
+        .footer-lema {
+            font-size: 9px;
+            color: #a89a8a;
+            font-style: italic;
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+
+            .container {
+                display: block;
+            }
+
+            .editor-panel {
+                display: none !important;
+            }
+
+            .titulo {
+                box-shadow: none;
+                margin: 0;
+                padding: 0.45in 0.55in;
+            }
+
+            /* Eliminar link del logo al imprimir */
+            .logo {
+                pointer-events: none;
+            }
+
+            a[href] {
+                text-decoration: none;
+                color: inherit;
+            }
+
+            /* Ocultar URLs generadas automáticamente */
+            @page {
+                margin: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <!-- Panel de edición -->
+        <div class="editor-panel">
+            <h2 class="editor-title">Llenar Título Funerario</h2>
+
+            <div class="form-group">
+                <label class="form-label">Titular del Servicio</label>
+                <input type="text" id="titular" class="form-input" placeholder="Nombre completo del titular">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Beneficiario</label>
+                <input type="text" id="beneficiario" class="form-input" placeholder="Nombre del beneficiario">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Número de Título</label>
+                <input type="text" id="numero" class="form-input" placeholder="Ej: FVE-2026-001">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Fecha de Emisión</label>
+                <input type="date" id="fecha" class="form-input">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Paquete Contratado</label>
+                <select id="paquete" class="form-select">
+                    <option value="">Seleccionar paquete</option>
+                    <option value="Estándar">Estándar - Servicio Digno</option>
+                    <option value="Premium I">Premium I - Homenaje Distinguido</option>
+                    <option value="Premium II">Premium II - Máxima Distinción</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Nombre del Ataúd</label>
+                <input type="text" id="ataud" class="form-input" placeholder="Ej: Ataúd Español Premium">
+            </div>
+
+            <button class="btn-print" onclick="window.print()">🖨️ Imprimir / Guardar PDF</button>
+            <button class="btn-clear" onclick="limpiarFormulario()">🔄 Limpiar Formulario</button>
+        </div>
+
+        <!-- Título funerario -->
+        <div class="titulo" id="titulo">
+            <div class="marco-exterior"></div>
+            <div class="marco-interior"></div>
+
+            <div class="esquina tl"></div>
+            <div class="esquina tr"></div>
+            <div class="esquina bl"></div>
+            <div class="esquina br"></div>
+
+            <div class="header">
+                <img src="/Users/juanpablohernandez/.gemini/antigravity/brain/4a4eef62-2a9d-438d-8fe1-ca820d355481/logo_vida_eterna_blanco_1770139488562.png"
+                    alt="" class="logo">
+                <h1 class="titulo-principal">Título Funerario</h1>
+                <p class="subtitulo">Certificado de Servicio</p>
+            </div>
+
+            <div class="seccion-central">
+                <p class="frase-ornamental">
+                    "Un respaldo de tranquilidad y dignidad para usted y su familia"
+                </p>
+            </div>
+
+            <div class="datos-titular">
+                <div class="campo">
+                    <span class="etiqueta">Titular del Servicio</span>
+                    <div class="linea-valor" id="display-titular"></div>
+                </div>
+
+                <div class="campo">
+                    <span class="etiqueta">Beneficiario</span>
+                    <div class="linea-valor" id="display-beneficiario"></div>
+                </div>
+
+                <div class="campo" style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                    <div>
+                        <span class="etiqueta">Número de Título</span>
+                        <div class="linea-valor" id="display-numero"></div>
+                    </div>
+                    <div>
+                        <span class="etiqueta">Fecha</span>
+                        <div class="linea-valor" id="display-fecha"></div>
+                    </div>
+                </div>
+
+                <div class="campo" style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 12px;">
+                    <div>
+                        <span class="etiqueta">Paquete Contratado</span>
+                        <div class="linea-valor" id="display-paquete"></div>
+                    </div>
+                    <div>
+                        <span class="etiqueta">Ataúd</span>
+                        <div class="linea-valor" id="display-ataud"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="paquetes-seccion">
+                <h2 class="paquetes-titulo">Servicios Disponibles</h2>
+                <div class="paquetes-grid">
+                    <div class="paquete-card">
+                        <div class="paquete-nombre">Estándar</div>
+                        <div class="paquete-subtitulo">Servicio Digno</div>
+                        <div class="paquete-items">
+                            Ataúd mejorado<br>
+                            Asesoría completa<br>
+                            Traslado 30km<br>
+                            Kit de café
+                        </div>
+                    </div>
+
+                    <div class="paquete-card premium">
+                        <div class="paquete-nombre">Premium I</div>
+                        <div class="paquete-subtitulo">Homenaje Distinguido</div>
+                        <div class="paquete-items">
+                            Ataúd español<br>
+                            Servicios completos<br>
+                            Asesoría especializada
+                        </div>
+                        <div class="badge-cremacion">✦ CREMACIÓN</div>
+                    </div>
+
+                    <div class="paquete-card premium">
+                        <div class="paquete-nombre">Premium II</div>
+                        <div class="paquete-subtitulo">Máxima Distinción</div>
+                        <div class="paquete-items">
+                            Ataúd tapa plana<br>
+                            Servicios exclusivos<br>
+                            Atención personalizada
+                        </div>
+                        <div class="badge-cremacion">✦ CREMACIÓN</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mensaje-final">
+                Este título garantiza un acompañamiento digno y respetuoso en el momento que más lo necesita
+            </div>
+
+            <div class="validacion">
+                <div class="firma-area">
+                    <div class="linea-firma">Firma del Titular</div>
+                </div>
+                <div class="sello-area">
+                    <div class="sello-texto">Sello Oficial<br>Funeraria Vida Eterna</div>
+                </div>
+            </div>
+
+            <div class="footer">
+                <div class="footer-marca">FUNERARIA VIDA ETERNA</div>
+                <div class="footer-lema">Honrando la vida con respeto y dignidad</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Actualizar en tiempo real
+        document.getElementById('titular').addEventListener('input', function () {
+            document.getElementById('display-titular').textContent = this.value;
+        });
+
+        document.getElementById('beneficiario').addEventListener('input', function () {
+            document.getElementById('display-beneficiario').textContent = this.value;
+        });
+
+        document.getElementById('numero').addEventListener('input', function () {
+            document.getElementById('display-numero').textContent = this.value;
+        });
+
+        document.getElementById('fecha').addEventListener('input', function () {
+            if (this.value) {
+                const fecha = new Date(this.value + 'T00:00:00');
+                const opciones = { year: 'numeric', month: 'long', day: 'numeric' };
+                document.getElementById('display-fecha').textContent = fecha.toLocaleDateString('es-MX', opciones);
+            }
+        });
+
+        document.getElementById('paquete').addEventListener('change', function () {
+            document.getElementById('display-paquete').textContent = this.value;
+        });
+
+        document.getElementById('ataud').addEventListener('input', function () {
+            document.getElementById('display-ataud').textContent = this.value;
+        });
+
+        // Limpiar formulario
+        function limpiarFormulario() {
+            document.getElementById('titular').value = '';
+            document.getElementById('beneficiario').value = '';
+            document.getElementById('numero').value = '';
+            document.getElementById('fecha').value = '';
+            document.getElementById('paquete').value = '';
+            document.getElementById('ataud').value = '';
+
+            document.getElementById('display-titular').textContent = '';
+            document.getElementById('display-beneficiario').textContent = '';
+            document.getElementById('display-numero').textContent = '';
+            document.getElementById('display-fecha').textContent = '';
+            document.getElementById('display-paquete').textContent = '';
+            document.getElementById('display-ataud').textContent = '';
+        }
+
+        // Establecer fecha actual por defecto
+        document.getElementById('fecha').valueAsDate = new Date();
+        const fecha = new Date();
+        const opciones = { year: 'numeric', month: 'long', day: 'numeric' };
+        document.getElementById('display-fecha').textContent = fecha.toLocaleDateString('es-MX', opciones);
+    </script>
+</body>
+
+</html>
